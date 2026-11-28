@@ -7,92 +7,85 @@
 const tournament={name:null,nickname:null,tbPickable:null,tbPickable:null,tbOnlyOne:null,teamPlayingSize:null,teamData:null,rounds:null,poolMod:null,poolSymbol:null}
 // 锦标赛设置
 tournament.rounds={
-'瑞士轮（一）':{events:'bpbpppt',pool:`
-NM	1809691
-	5808007
-	4565418
-	3221246
-	3943818
-HD	2846585
-	115352
-HR	2532167
-	2164665
-DT	876674
-	3256245
-	1582581
-FM	1657926
-	1429975
-CA	5238831
-	364990
-TB	854972
+'八强':{events:'bppppt',pool:`
+HD	3475740
+	911517
+	2325072
+	4819748
+	1618998
+NM	5460100
+	1946200
+DT	6012878
+	2511234
+FM	2426430
+	1220803
+TV	3668403
+	4340281
+	5211769
+	4237369
+	1018952
+	1645699
+TB	5388343
 `},
-'瑞士轮（二）':{events:'bpbpppt',pool:`
-NM	804164
-	209276
-	269773
-	2044547
-	2635981
-HD	3279104
-	4323255
-HR	719594
-	4556723
-DT	1624401
-	451406
-	4682397
-FM	741853
-	81958
-CA	895331
-	533622
-TB	2452465
+'半决赛':{events:'bppppt',pool:`
+HD	3475740
+	911517
+	2325072
+	4819748
+	1618998
+NM	5460100
+	1946200
+DT	6012878
+	2511234
+FM	2426430
+	1220803
+TV	3668403
+	4340281
+	5211769
+	4237369
+	1018952
+	1645699
+TB	5388343
 `},
-'淘汰赛': {events:'bpbppppt',pool:`
-NM	794750
-	4816640
-	1746520
-	3801640
-	517308
-	1781960
-HD	2385728
-	65233
-	2152479
-HR	1501684
-	374776
-	3783213
-DT	3362302
-	268080
-	667843
-	5066067
-FM	5655365
-	1188554
-CA	655794
-	46827
-	297463
-TB	4974688
+'决赛': {events:'bpppppt',pool:`
+HD	3475740
+	911517
+	2325072
+	4819748
+	1618998
+NM	5460100
+	1946200
+DT	6012878
+	2511234
+FM	2426430
+	1220803
+TV	3668403
+	4340281
+	5211769
+	4237369
+	1018952
+	1645699
+TB	5388343
 `},
-'决赛': {events:'bpbbpppppt',pool:`
-NM	1315116
-	2670759
-	2292956
-	908093
-	2613076
-	1481149
-HD	1069966
-	102441
-	1048276
-HR	1737389
-	373781
-	821336
-DT	947708
-	686559
-	4199290
-	1551175
-FM	555965
-	2741605
-	1007896
-CA	1242791
-	1714636
-	131564
-TB	2324126
+'总决赛': {events:'bpppppt',pool:`
+HD	3475740
+	911517
+	2325072
+	4819748
+	1618998
+NM	5460100
+	1946200
+DT	6012878
+	2511234
+FM	2426430
+	1220803
+TV	3668403
+	4340281
+	5211769
+	4237369
+	1018952
+	1645699
+TB	5388343
 `},
 
 /*
@@ -103,27 +96,19 @@ TB	2324126
 }
 
 tournament.teamData=`
-好麻烦啊......	Akari Date	Tokai-Teio	mickeymouse	NagiSea	Giggers	tt66ea
-地下osu727	Asatsuki Sakura	Tensorera	Yozora Naohi	YamooSama	-Normal XiGua-	KawashiroNitori
-夕阳红养老院	Pimba	[SHK]SparkNight	BenZn	na-gi	xgj	-fm777-
-我发现队友都玩osu	R8R8	MyAngelChino	-Hokusai-	ANITYA	Aurora_fang	yalove
-ntr！﹙gayzer﹚	[ShiinaMashiro]	funehiro	[1552828]	[SHK]Liny	hideman	Dream_W
-東方海酒伝	Hoshino Tented	[SHK]Hina	kentokanami	Ink_Sakura	XENOZA	CjhSmileFace
-我借充電器了有電了	touhou chef	[SHK]Grapefruit	CooRie	Misnel_233	Sendoh	Nigellus
-MP5 U40	Pata-Mon	[SHK]rainbow03	Natsume4i	1 zero	Naaahida	[SHK]trytodupe
-天青色瞪眼魚	UU12321	Mayoker	Tong Tong	huoyaoyuan	var1ation	Thearthman
-QQ企鵝二隊	m1saka_mikoto	mike233333	KapheL	[SHK]bread114	fate80016	-Yae-Sakura-
-投降喵	Kaelisz	qiao_liang	FroZZZZZen	relax famosuc	YIROU	[ Snow Neko ]
-不上班	Runick Fountain	MyAngelMizuki_	lthreewood	senpaiOwO	Sylvialline	SeSource
-於众落班仲打比赛之事	Cup of Chino	FireBanana	Poow___	SzZzC	Bei_chen	SBlaohan666
-SHK丁一丁	[SHK] Pain boy	[SHK]Erika	[SHK] Auto	[SHK]Dragon-Fox	chno	soft water
-QQ企鹅战队	-_Chieri_-	Asteroian	H4ppy_n3w_y34r	o1DreaM	ElicyAnn	zuitingqingyin
-月球方舟萝莉号	-Ai Xing-	ll993675730	Delta34301370	DTY_uwu	Saykai_	HUAGUANQIN
+sdu.net	Vain_	fiowboat	Quilynn	SeriousDucKing	FacDap
+有奶就是龙	Mau5Best	ChillingFish	XiaoGu_3ovo	yzSilent	-Akari-	[GB]LunaAngel
+新建文件夹	jianfeng	jiaofeng	xiaoniaoyou	73078	clouove	U1 Shaz
+我可以不练dt吗	[SHK]XIAOFUFU	pvpforosu 	[Paw]INKINKINK	MyAngelTendoKei	UMA TTB
+到此一游	zhidao	soultime3	xiaodie	Dawn1220	halukaze	PotatoNut
+哈药六厂	Yoizuki	CalCobalt	Meiko	cedric1102	Kagari mimi	Shirahane-Suoh
+草东没有派队	zuitingqingyin	Maxides	whitebye	SongYouRain	MaWoFang	Glowbot
+No 727	ArukaFrost	Feng be	Z37	Ikamura	ZEROCSGO	WELUVMYUKA
 `.trim().split('\n')
 
-tournament.name='MP5 Xronical'
+tournament.name='HLC FV'
 
-tournament.nickname='MP5X'
+tournament.nickname='HLC'
     
 tournament.tbPickable=false
 
@@ -132,13 +117,13 @@ tournament.tbOnlyOne=true
 tournament.teamPlayingSize=3
 
 tournament.poolMod={
-    NM:'NF',
-    HD:'NF HD',
-    HR:'NF HR',
-    DT:'NF DT',
-    FM:'NF FreeMod',
-    TB:'NF FreeMod',
-	CA:'NF FreeMod',
+    NM:'1',
+    HD:'9',
+	HR:'17',
+    DT:'64 freemod',
+    FM:'1 freemod',
+    TB:'1 freemod',
+	TV:'1 freemod',
 }
 
 tournament.poolSymbol={
@@ -148,7 +133,7 @@ tournament.poolSymbol={
     DT:'🟣',
     FM:'🔵',
     TB:'🟢',
-	CA:'🟡',
+	HR:'🟡',
 }
 
 // 处理图池
@@ -204,6 +189,9 @@ tournament.poolSymbol={
         ],
 		CA:[
 			'ca',
+		],
+		TV:[
+			'tv',
 		],
     }
     let modAltName={}
@@ -568,39 +556,39 @@ a:hover{
 // 命令设置
 const part={
     startup:[
-        `!MP MAKE ${tournament.nickname}: ({red}) vs ({blue})`,
-        '!MP SET 2 3',
-        '!MP MAP {tb_bid}',
-        '!MP INVITE {red_cap}',
-        '!MP INVITE {blue_cap}',
-        '!MP ADDREF',
+        `!mp make ${tournament.nickname}: ({red}) vs ({blue})`,
+        '!mp set 2 3',
+        '!mp map {tb_bid}',
+        '!mp invite {red_cap}',
+        '!mp invite {blue_cap}',
+        '!mp addref',
         `红队：{red}，1-${tournament.teamPlayingSize}楼；蓝队：{blue}，${tournament.teamPlayingSize+1}-${tournament.teamPlayingSize*2}楼`,
-        '请双方队长roll点决定BP顺序，点大者选择先ban后pick或后ban先pick',
+        '请双方队长roll点决定BP顺序，点大者选择先保图、后ban图、先选图或后保图、先ban图、后选图',
         '',
         '先选方为 {fp_t}，先ban方为 {fb_t}。',
     ],
     ban:[
         '请 {team} ban图',
-        '!MP TIMER 90',
+        '!mp timer 90',
         '',
         '{team} ban {map}',
-        '!MP MAP {bid}',
+        '!mp map {bid}',
     ],
     pick:[
         '请 {team} 选图',
-        '!MP TIMER 120',
+        '!mp timer 90',
         '',
-        '!MP MAP {bid}',
-        '!MP MODS {mod}',
-        '!MP TIMER 120',
+        '!mp map {bid}',
+        '!mp mods {mod}',
+        '!mp timer 120',
         '',
         '{red} {sr}:{sb} {blue}',
     ],
     tb:tournament.tbOnlyOne?[
         '双方均取得赛点，比赛即将进入TB。',
-        '!MP MAP {bid}',
-        '!MP MODS {mod}',
-        '!MP TIMER 240',
+        '!mp map {bid}',
+        '!mp mods {mod}',
+        '!mp timer 180',
         '',
         '{red} {sr}:{sb} {blue}',
     ]:[
