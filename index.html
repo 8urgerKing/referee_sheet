@@ -2,12 +2,12 @@
 <head>
     <link rel="icon" sizes="32x32" href="icon.png">
     <meta charset="utf-8">
-    <title>MP5裁判表</title>
+    <title>HLC-FV裁判表（修改自MP5裁判表）</title>
 <script type="text/javascript">
 const tournament={name:null,nickname:null,tbPickable:null,tbPickable:null,tbOnlyOne:null,teamPlayingSize:null,teamData:null,rounds:null,poolMod:null,poolSymbol:null}
 // 锦标赛设置
 tournament.rounds={
-'八强':{events:'bppppt',pool:`
+'八强':{events:'rbppppt',pool:`
 HD	3475740
 	911517
 	2325072
@@ -27,7 +27,7 @@ TV	3668403
 	1645699
 TB	5388343
 `},
-'半决赛':{events:'bppppt',pool:`
+'半决赛':{events:'rbppppt',pool:`
 HD	3475740
 	911517
 	2325072
@@ -47,7 +47,7 @@ TV	3668403
 	1645699
 TB	5388343
 `},
-'决赛': {events:'bpppppt',pool:`
+'决赛': {events:'rbpppppt',pool:`
 HD	3475740
 	911517
 	2325072
@@ -67,7 +67,7 @@ TV	3668403
 	1645699
 TB	5388343
 `},
-'总决赛': {events:'bpppppt',pool:`
+'总决赛': {events:'rbpppppt',pool:`
 HD	3475740
 	911517
 	2325072
@@ -133,7 +133,7 @@ tournament.poolSymbol={
     DT:'🟣',
     FM:'🔵',
     TB:'🟢',
-	HR:'🟡',
+	TV:'🟡',
 }
 
 // 处理图池
@@ -428,6 +428,9 @@ a:hover{
     background-color:white !important;
     color: #A0A0A0 !important;
 }
+.protect{
+    background-color:#F6EEFF;
+}
 </style>
 </head>
 <body>
@@ -472,7 +475,15 @@ a:hover{
         </table></td>
         <td class="commandout"><div class="command"></div></td>
     </tr></table></div>
-
+    <div class="part protect hidden"><table cellspacing="0"><tr>
+        <td class="emoji">🛡️</td>
+        <td class="meta"><table cellspacing="0"><tr><td class="title" colspan="2"><span class="v_color"></span>保图</td></tr>
+            <tr><td class="key">保图：</td><td class="value"><select class="map" onchange="partOnChange(this)"></select></td></tr>
+            <tr><td colspan="2">备注</td></tr>
+            <tr><td colspan="2"><div class="textarea" contenteditable="true"></div></td></tr>
+        </table></td>
+        <td class="commandout"><div class="command"></div></td>
+    </tr></table></div>
     <div class="part ban hidden" cellspacing="0"><table cellspacing="0"><tr>
         <td class="emoji">🚫</td>
         <td class="meta"><table cellspacing="0"><tr><td class="title" colspan="2"><span class="v_color"></span>禁图</td></tr>
@@ -565,7 +576,13 @@ const part={
         `红队：{red}，1-${tournament.teamPlayingSize}楼；蓝队：{blue}，${tournament.teamPlayingSize+1}-${tournament.teamPlayingSize*2}楼`,
         '请双方队长roll点决定BP顺序，点大者选择先保图、后ban图、先选图或后保图、先ban图、后选图',
         '',
-        '先选方为 {fp_t}，先ban方为 {fb_t}。',
+        '先选方为 {fp_t}，先保方为 {rp_t}，先ban方为 {fb_t}。',
+    ],
+	protect:[
+        '请 {team} 保图（此图之后不可被ban）',
+        '!mp timer 60',
+        '',
+        '{team} 保护 {map}',
     ],
     ban:[
         '请 {team} ban图',
@@ -867,6 +884,7 @@ const assistPlayerLine=document.getElementsByClassName('assist_player_line')[0]
         mplink=typeof(mplink)=='string'?`https://osu.ppy.sh/community/matches/${mplink}\n`:''
 
         let ban={红队:'🟥ban',蓝队:'🟦ban'}
+		let prot={红队:'🛡️保图',蓝队:'🛡️保图'}
         let pick=''
         let sr=''
         let sb=''
@@ -876,6 +894,8 @@ const assistPlayerLine=document.getElementsByClassName('assist_player_line')[0]
             const cmd=event.dom.getElementsByClassName('textarea')[0].textContent
             if(event.type=='startup'){
                 scmd=`${cmd?`（${cmd}）\n`:''}`
+            }else if(event.type=='protect'){
+                prot[event.color]+=` ${event.map}${cmd?`（${cmd}）`:''}`
             }else if(event.type=='ban'){
                 ban[event.color]+=` ${event.map=='0'?'空':event.map}${cmd?`（${cmd}）`:''}`
             }else if(event.type=='pick'){
@@ -889,10 +909,12 @@ const assistPlayerLine=document.getElementsByClassName('assist_player_line')[0]
             }
         }
         ban=firstPick=='red'?`${ban['蓝队']}\n${ban['红队']}`:`${ban['红队']}\n${ban['蓝队']}`
+		protText=firstPick=='red'?`${prot['红队']}\n${prot['蓝队']}`:`${prot['蓝队']}\n${prot['红队']}`
         title=`${tournament.name} ${config.round} ${config.red.name} vs ${config.blue.name}`
         text=`${tournament.name} ${config.round} \n`
             +`${mplink}\n`
             +`${config.red.name} ${sr}:${sb} ${config.blue.name}\n${scmd}\n`
+            +`${protText}\n`
             +ban
             +`\n\n胜|选\n`
             +pick
@@ -989,13 +1011,16 @@ function partOnChange(thisPart,n=null){
             values.fp_t=`${config[firstPick].name}（${firstPick=='red'?'红队':'蓝队'}）`
             values.fb_t=`${config[firstBan].name}（${firstBan=='red'?'红队':'蓝队'}）`
             let x=firstPick=='red'?1:0
-            for(i in events){
-                let y=null
-                if(events[i].type=='ban')y=1
-                if(events[i].type=='pick')y=0
-                if(y===null)continue
-                events[i].color=i&1^x^y?'蓝队':'红队'
-                events[i].team=i&1^x^y?config.blue.name:config.red.name
+            values.rp_t=`${config[firstPick].name}（${firstPick=='red'?'红队':'蓝队'}）`
+            const counter={ban:0,pick:0,protect:0}
+            for(let i=0;i<events.length;i++){
+                const t=events[i].type
+                if(t!='ban'&&t!='pick'&&t!='protect')continue
+                const base=(t=='ban')?firstBan:firstPick
+                const other=(base=='red')?'blue':'red'
+                const side=(counter[t]++%2==0)?base:other
+                events[i].color=side=='red'?'红队':'蓝队'
+                events[i].team=config[side].name
             }
         }
 
@@ -1013,6 +1038,17 @@ function partOnChange(thisPart,n=null){
         }
 
         steps=[values.map!='']
+    } else if(event.type=='protect'){
+        event.sr=events[n-1].sr
+        event.sb=events[n-1].sb
+
+        values.color=event.color
+        values.team=event.team
+        values.map=event.dom.getElementsByTagName('select')[0].value
+        event.map=values.map
+
+        steps=[values.map!='']
+        refreshMapOptions()
     } else if(event.type=='pick'){
         event.sr=events[n-1].sr
         event.sb=events[n-1].sb
@@ -1072,7 +1108,43 @@ function partOnChange(thisPart,n=null){
     }
     if(event.type!='settle')makeFinish(n,allTrue(steps),event.sr>=config.gamestowin||event.sb>=config.gamestowin)
 }
+function refreshMapOptions(){
+    if(!config||!config.pool)return
+    const prot={}
+    for(let i=0;i<events.length;i++){
+        const e=events[i]
+        if(e.type=='protect'&&e.map&&e.map!='0')prot[e.map]=i
+    }
+    for(let i=0;i<events.length;i++){
+        const e=events[i]
+        const sel=e.dom.getElementsByClassName('map')[0]
+        if(!sel)continue
+        let poolIndex=null
+        if(e.type=='ban'||e.type=='protect')poolIndex=0
+        else if(e.type=='pick')poolIndex=1
+        else if(e.type=='tb')poolIndex=2
+        else continue
 
+        const cur=sel.value
+        sel.innerHTML=''
+        sel.add(new Option('请选择',''))
+        if(e.type=='ban')sel.add(new Option('❌空ban',0))
+        for(const map in config.pool){
+            if(!config.pool[map].pickable[poolIndex])continue
+            if(map in prot){
+                const owner=prot[map]
+                if(!(e.type=='protect'&&owner==i))continue
+            }
+            sel.add(new Option(config.pool[map].symbol+map,map))
+        }
+        let found=false
+        for(const o of sel.options)if(o.value===String(cur)){found=true;break}
+        if(cur!==''&&!found){
+            sel.add(new Option('⚠️'+cur,cur))
+        }
+        sel.value=(cur===''?'':cur)
+    }
+}
 function addEvent(type){
     dom=part[type].cloneNode(true)
     main.appendChild(dom)
@@ -1086,15 +1158,18 @@ function init(){
         const b=part.ban.querySelector('select.map')
         const p=part.pick.querySelector('select.map')
         const t=part.tb.querySelector('select.map')
-        b.innerHTML=''
-        p.innerHTML=''
-        t.innerHTML=''
+        const r=part.protect.querySelector('select.map')
+        for(const sel of [b,p,t,r])sel.innerHTML=''
         b.add(new Option('请选择',''))
         b.add(new Option('❌空ban',0))
         p.add(new Option('请选择',''))
         t.add(new Option('请选择',''))
+        r.add(new Option('请选择',''))
         for(map in config.pool){
-            if(config.pool[map].pickable[0])b.add(new Option(config.pool[map].symbol+map,map))
+            if(config.pool[map].pickable[0]){
+                b.add(new Option(config.pool[map].symbol+map,map))
+                r.add(new Option(config.pool[map].symbol+map,map))
+            }
             if(config.pool[map].pickable[1])p.add(new Option(config.pool[map].symbol+map,map))
             if(config.pool[map].pickable[2])t.add(new Option(config.pool[map].symbol+map,map))
         }
@@ -1153,11 +1228,15 @@ function init(){
         } else if(event=='p'){
             addEvent('pick')
             addEvent('pick')
+        } else if(event=='r'){
+            addEvent('protect')
+            addEvent('protect')
         } else if(event=='t'){
             addEvent('tb')
         }
     }
     addEvent('settle')
+    refreshMapOptions()
 }
 </script>
 </body>
